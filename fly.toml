@@ -4,6 +4,20 @@ primary_region = "fra"
 [build]
     dockerfile = "Dockerfile"
 
+# Blue-green starts the new machine and moves traffic once the check passes, so after a deploy it idles into suspend
+# instead of sitting stopped, and the first visit resumes rather than boots.
+[deploy]
+    strategy = "bluegreen"
+
+[checks]
+    [checks.up]
+        type = "http"
+        port = 8080
+        path = "/"
+        interval = "30s"
+        timeout = "5s"
+        grace_period = "5s"
+
 [[services]]
     internal_port = 8080
     force_https = true
